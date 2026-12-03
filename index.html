@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bigram Lister</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+    />
+  </head>
+  <body class="page">
+    <header class="masthead">
+      <div class="masthead__inner">
+        <h1 class="masthead__title">Bigram lister</h1>
+        <p class="masthead__lead">
+          Paste a text. You get every word pair once, with how often it occurs, sorted on the
+          first word. Copy it and paste it into cell A1 of an empty sheet.
+        </p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="layout__input" aria-label="Your text">
+        <div class="panel">
+          <label class="panel__label" for="src">Your text</label>
+          <textarea class="panel__text" id="src" spellcheck="false">the cat looked at the mat and the dog looked at the cat and the dog saw the cat run</textarea>
+
+        </div>
+        <p class="note">
+          Words are made lowercase and punctuation is dropped. Apostrophes and hyphens inside a word
+          are kept (<i>don't</i>, <i>zo'n</i>, <i>well-known</i>). Anything in square brackets is
+          left out, such as Wikipedia references <i>[70]</i> or <i>[Chorus]</i> in lyrics.
+        </p>
+      </section>
+
+      <section class="layout__output" aria-label="Word pairs">
+        <div class="toolbar">
+          <div class="stats" id="stats"></div>
+          <div class="actions">
+            <button type="button" class="button" id="dl">Download .tsv</button>
+            <button type="button" class="button button--primary" id="copy">Copy for spreadsheet</button>
+          </div>
+          <p class="toolbar__status" id="status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="pairs">
+          <table class="pairs__table">
+            <thead>
+              <tr>
+                <th class="pairs__heading pairs__heading--rownum"><span class="visually-hidden">Row</span></th>
+                <th class="pairs__heading">A</th>
+                <th class="pairs__heading">B</th>
+                <th class="pairs__heading pairs__heading--count">C</th>
+              </tr>
+            </thead>
+            <tbody id="out"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,314 @@
+/*
+  Bigram lister. Plain CSS, BEM class names, relative units only (px only for borders,
+  outlines and shadows). Colours and type follow the Devine slide template used in the course:
+  Space Grotesk, black on white, orange accent blocks.
+*/
+
+:root {
+  --color-text: #212121;
+  --color-muted: #595959;
+  --color-bg: #ffffff;
+  --color-surface: #fafafa;
+  --color-line: #e0e0e0;
+  --color-accent: #f06e33;       /* slide orange (theme accent 4) */
+  --color-accent-soft: #ffab40;  /* light orange (theme accent 1) */
+  --color-band: #fff3e8;         /* hover tint for buttons */
+  --color-warn: #b3261e;
+
+  --font: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --radius: 0.4rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Page ------------------------------------------------------------------ */
+
+.page {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: 400 1rem/1.5 var(--font);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Masthead: title-slide style ------------------------------------------- */
+
+.masthead {
+  border-bottom: 4px solid var(--color-accent);
+}
+
+.masthead__inner {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4) var(--space-4);
+}
+
+.masthead__title {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.masthead__lead {
+  max-width: 42rem;
+  margin: var(--space-2) 0 0;
+  color: var(--color-muted);
+}
+
+/* Layout: one column on narrow screens, two on wide ---------------------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4) var(--space-8);
+}
+
+@media (min-width: 52em) {
+  .layout {
+    grid-template-columns: minmax(18rem, 26rem) 1fr;
+    align-items: start;
+  }
+
+  .layout__input {
+    position: sticky;
+    top: var(--space-4);
+  }
+}
+
+/* Panel: the input card -------------------------------------------------- */
+
+.panel {
+  padding: var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.panel__label {
+  display: block;
+  margin: var(--space-4) 0 var(--space-1);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.panel__label:first-child {
+  margin-top: 0;
+}
+
+.panel__text {
+  display: block;
+  width: 100%;
+  min-height: 14rem;
+  height: 50vh;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid #bdbdbd;
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  resize: vertical;
+}
+
+.panel__text:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+/* Toolbar above the table: the numbers, and the buttons that take them -- */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.toolbar__status {
+  flex-basis: 100%;
+  margin: calc(-1 * var(--space-2)) 0 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  text-align: right;
+}
+
+.toolbar__status:empty {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Buttons ------------------------------------------------------------------- */
+
+.button {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--color-band);
+}
+
+/* Dark text on the orange: white on this orange is too low in contrast at button size. */
+.button--primary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.button--primary:hover {
+  border-color: var(--color-accent-soft);
+  background: var(--color-accent-soft);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.note {
+  margin: var(--space-3) 0 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+/* Stats ------------------------------------------------------------------- */
+
+.stats {
+  display: flex;
+  flex: 1 1 20rem;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-6);
+  font-size: 0.9rem;
+}
+
+.stats__value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pairs: the table, read like the sheet it is pasted into --------------- */
+
+/* No scroll box of its own: the page scrolls, and the A/B/C heading sticks to the top of
+   the screen. overflow: clip keeps the rounded corners without creating a scroll container,
+   which would stop the sticky heading from working. */
+.pairs {
+  overflow: clip;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+.pairs__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.pairs__heading,
+.pairs__cell {
+  padding: var(--space-1) var(--space-3);
+  border-bottom: 1px solid #eeeeee;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.pairs__heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.pairs__heading--rownum,
+.pairs__cell--rownum {
+  width: 3rem;
+  color: #9e9e9e;
+  font-size: 0.8rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.pairs__heading--count,
+.pairs__cell--count {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.pairs__row--header .pairs__cell {
+  border-bottom: 2px solid var(--color-text);
+  font-weight: 700;
+}
+
+/* A firm line where a new word starts: each word's followers read as one block. */
+.pairs__row--group-start .pairs__cell {
+  border-top: 2px solid var(--color-text);
+}
+
+.pairs__empty {
+  padding: var(--space-6);
+  color: var(--color-muted);
+  text-align: center;
+}
+
+/* Small screens: tighter cells so three columns still fit ----------------- */
+
+@media (max-width: 30em) {
+  .masthead__inner {
+    padding-top: var(--space-4);
+  }
+
+  .pairs__heading,
+  .pairs__cell {
+    padding: var(--space-1) var(--space-2);
+  }
+
+  /* No sideways scrolling on a phone: a very long word wraps instead. */
+  .pairs__cell {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
